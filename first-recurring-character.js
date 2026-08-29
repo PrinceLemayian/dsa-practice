@@ -10,7 +10,7 @@
 // Naive Approach
 function firstRecurringCharacter(input) {
   for (let i = 0; i < input.length; i++) {
-    for (let j = 0; j < input.length; j++) {
+    for (let j = 0; j < i; j++) {
       if (input[i] === input[j]) {
         return input[i];
       }
@@ -24,7 +24,7 @@ function findFirstRecurringCharacter(input) {
   let map = {};
 
   for (let i = 0; i < input.length; i++) {
-    if (map[input[i]]) {
+    if (map[input[i]] !== undefined) {
       return input[i];
     } else {
       map[input[i]] = i;
